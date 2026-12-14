@@ -58,7 +58,7 @@ class Puzzle:
             # print(self.total)      
 
 if __name__ == "__main__":
-    pt1 = Puzzle(day04input.input)
+    pt1 = Puzzle(day04input.test1)
     pt1.process_list()
     print(pt1.total)
 
