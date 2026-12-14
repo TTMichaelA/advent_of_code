@@ -1,4 +1,5 @@
 import day05input
+from queue import PriorityQueue
 
 class Puzzle:
 
@@ -70,16 +71,11 @@ class Puzzle:
         self.combos = combos
 
     def execute_buttons(self, button_list):
-
-        if button_list == ['[9]', '[1->9]', '[oct]']:
-            pass
         
         value = '0'
         for button in button_list:
             value = self.parse_button(button, value)
 
-        if value == '133':
-            pass
         self.numberset.add(int(value))
 
 
@@ -93,22 +89,39 @@ class Puzzle:
             running_sum += num
         return running_sum
 
+    def search_space(self):
+        visited = set()
+        search = PriorityQueue()
+        
+        for button in self.buttons:
+            search.put((1,(button,)))
+
+        while not search.empty():
+            next = search.get()
+            if next in visited:
+                continue
+            visited.add(next)
+
+            value = '0' 
+            for button in next[1]:
+                value = self.parse_button(button, value)
+            if int(value) in self.numberset:
+                continue
+            if len(value) > 4:
+                continue
+            self.numberset.add(int(value))
+            for button in self.buttons:
+                search.put((next[0]+1, next[1] + (button,)))
+
+        
+
 if __name__ == "__main__":
     pt1 = Puzzle(day05input.input)
-    # print(pt1.buttons)
-    # print(pt1.appender('[4]','234'))
-    # print(pt1.multiplier('[*4]','234'))
-    # print(pt1.divider('[/7]','118'))
-    # print(pt1.exchanger('[1->8]','101'))
-    # print(pt1.octalizer('173'))
-    # print(pt1.backspace('173'))
-    # print(pt1.backspace('0'))
     pt1.build_button_combos()
-    print(len(pt1.combos))
     pt1.all_buttons()
-    print(pt1.numberset)
-    print(len(pt1.numberset))
-    print(pt1.getsum())
+    pt2 = Puzzle(day05input.input)
+    print(pt2.search_space())
+    print(pt2.getsum())
 
 
 
