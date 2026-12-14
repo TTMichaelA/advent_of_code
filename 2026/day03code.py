@@ -40,6 +40,8 @@ class Puzzle:
     def check_rhombus(self, top, left, vert, lat):
         nextvert = top + vert
         nextlat = left + lat
+        if nextvert < 0 or nextlat < 0:
+            return False
         if nextvert >= self.rows or nextlat >= self.cols:
             return False
         if self.grid[nextvert][nextlat] == '.':
@@ -47,6 +49,8 @@ class Puzzle:
         
         nextvert += lat
         nextlat -= vert
+        if nextvert < 0 or nextlat < 0:
+            return False
         if nextvert >= self.rows or nextlat >= self.cols:
             return False
         if self.grid[nextvert][nextlat] == '.':
@@ -54,11 +58,13 @@ class Puzzle:
         
         nextvert -= vert
         nextlat -= lat
+        if nextvert < 0 or nextlat < 0:
+            return False
         if nextvert >= self.rows or nextlat >= self.cols:
             return False
         if self.grid[nextvert][nextlat] == '.':
             return False
-
+        # print(top, left, vert, lat)
         return True
     
 
