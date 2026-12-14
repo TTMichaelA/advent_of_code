@@ -5,6 +5,7 @@ class Puzzle:
 
     def __init__(self, input):
         self.barcodes = input.splitlines()
+        self.gigabarcode = "".join(input.split())
         self.total = 0
     
     def repeat_instruction(self, instruction, target):
@@ -19,8 +20,8 @@ class Puzzle:
     def compare_repeat(self, instr_set, target):
         for i in range(len(target)):
             if not self.compare_char(instr_set[i], target[i]):
-                return False
-        return True
+                return i
+        return -1
     
     def compare_instruction(self, instr, target):
         repeat = self.repeat_instruction(instr, target)
@@ -37,10 +38,16 @@ class Puzzle:
         for i in ['r','o','y','g','b','v']:            
             search.put((1, i))
         
+        # print(search.queue)
+        cnt = 0
         while not search.empty():
+            cnt += 1
             n = search.get()
-            if self.compare_instruction(n[1], target):
+            mismatch = self.compare_instruction(n[1], target)
+            if mismatch == -1:
                 return n[0]
+            elif mismatch <= n[0] - 1:
+                continue
             else:
                 for new_instr in self.add_instruction(n[1]):
                     search.put((n[0]+1, new_instr))
@@ -48,10 +55,10 @@ class Puzzle:
     def process_list(self):
         for barcode in self.barcodes:
             self.total += self.find_num(barcode)
-            print(self.total)      
+            # print(self.total)      
 
 if __name__ == "__main__":
     pt1 = Puzzle(day04input.input)
     pt1.process_list()
-
+    print(pt1.total)
 
